@@ -132,6 +132,7 @@ static Expr *parse_power(Parser *ps) {
 
         return base;
     }
+
     return base;
 }
 
@@ -247,7 +248,8 @@ static Ast *parse_var_dec_or_func_def(Parser *ps) {
     char name[VAL_SIZE];
     strncpy(name, ps->current.value, VAL_SIZE);
 
-    if(match(ps->current,TOK_ASSIGN)) return parse_var_dec(ps);
+    if(match(ps->current,TOK_ASSIGN))
+        return parse_var_dec(ps);
 
     if(match(ps->next, TOK_LPAR)) {
         int save_pos = ps->lexer.pos;
@@ -358,6 +360,7 @@ static Ast *parse_fdel(Parser *ps) {
 
 static Ast *parse_showvars(Parser *ps) {
     consume(ps);
+
     if(!match(ps->current,TOK_EOF)) {
         printf("\033[1;31m✘ error:\033[0m invalid showvars syntax\n");
         return NULL;
@@ -368,6 +371,7 @@ static Ast *parse_showvars(Parser *ps) {
 
 static Ast *parse_showfuncs(Parser *ps) {
     consume(ps);
+
     if(!match(ps->current,TOK_EOF)) {
         printf("\033[1;31m✘ error:\033[0m invalid showfuncs syntax\n");
         return NULL;
@@ -379,8 +383,12 @@ static Ast *parse_showfuncs(Parser *ps) {
 static Ast *parse_stmt(Parser *ps) {
     if(match(ps->current,TOK_IDENT)) {
         Ast *fd = parse_var_dec_or_func_def(ps);
-        if(fd) return fd;
-        if(match(ps->next,TOK_ASSIGN)) return parse_var_dec(ps);
+        if(fd) 
+            return fd;
+
+        if(match(ps->next,TOK_ASSIGN))
+            return parse_var_dec(ps);
+
         return parse_expr_stmt(ps);
     } else if(match(ps->current,TOK_NUMBER) ||
               match(ps->current,TOK_LPAR) ||
@@ -413,6 +421,7 @@ Ast *parse_program(Parser *ps) {
             ast_destroy(program);
             return NULL;
         }
+
         ast_append(&program,stmt);
     }
 

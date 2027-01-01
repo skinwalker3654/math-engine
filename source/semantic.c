@@ -18,6 +18,7 @@ int symbol_exists(SymbolTable *table, char *varname) {
             return 1;
         }
     }
+
     return 0;
 }
 
@@ -38,6 +39,7 @@ int func_find(FunctionTable *ft, char *name) {
             return i;
         } 
     }
+
     return -1;
 }
 
@@ -87,6 +89,7 @@ static int analyze_expr(SymbolTable *table, FunctionTable *ft, char params[][VAL
             return 0;
         }
     }
+
     return 0;
 }
 

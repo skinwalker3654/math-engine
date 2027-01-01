@@ -111,7 +111,6 @@ Token lexer_get_next(Lexer *lx) {
 void token_print(Token tk) {
     switch(tk.type) {
         case TOK_ASSIGN:
-
             printf("ASSIGN\n");
             break;
         case TOK_EOF:
